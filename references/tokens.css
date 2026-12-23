@@ -1,0 +1,462 @@
+/* 必須部分。倍率は :root で設定する。 */
+:root {
+  --motion-duration-factor: 1.5;
+  --duration-stagger: calc(40ms * var(--motion-duration-factor));
+  --duration-micro: calc(85ms * var(--motion-duration-factor));
+  --duration-quick: calc(170ms * var(--motion-duration-factor));
+  --duration-fast: calc(280ms * var(--motion-duration-factor));
+  --duration-medium: calc(350ms * var(--motion-duration-factor));
+  --duration-slow: calc(400ms * var(--motion-duration-factor));
+  --duration-very-slow: calc(500ms * var(--motion-duration-factor));
+  --motion-control: calc(220ms * var(--motion-duration-factor));
+  --motion-border: calc(240ms * var(--motion-duration-factor));
+  --motion-shadow: calc(270ms * var(--motion-duration-factor));
+  --motion-rise: calc(360ms * var(--motion-duration-factor));
+  --motion-pop: calc(340ms * var(--motion-duration-factor));
+  --motion-draw-delay: calc(65ms * var(--motion-duration-factor));
+  --motion-card: calc(450ms * var(--motion-duration-factor));
+  --motion-content: calc(410ms * var(--motion-duration-factor));
+  --ease: cubic-bezier(.45,.75,.25,1);
+  --ease-pop: cubic-bezier(.3,1.45,.55,1);
+  --ease-smooth-out: var(--ease);
+  --ease-bounce: var(--ease-pop);
+  --ease-in-out: ease-in-out;
+  --ease-out: ease-out;
+  --ease-linear: linear;
+  --ease-bounce-strong: cubic-bezier(0.34, 3.85, 0.64, 1);
+  --distance-micro: 4px;
+  --distance-small: 6px;
+  --distance-base: 8px;
+  --distance-medium: 12px;
+  --distance-large: 30px;
+  --scale-large: 0.96;
+  --scale-medium: 0.97;
+  --scale-small: 0.98;
+  --scale-tiny: 0.99;
+  --blur-small: 2px;
+  --blur-medium: 3px;
+  --blur-large: 8px;
+  --motion-hover-in: calc(140ms * var(--motion-duration-factor));
+  --motion-hover-out: calc(230ms * var(--motion-duration-factor));
+  --motion-press: var(--duration-micro);
+  --motion-release: var(--motion-control);
+  --motion-press-scale: .96;
+  --motion-press-scale-icon: .92;
+  --motion-overlay-enter: var(--duration-fast);
+  --motion-overlay-exit: var(--duration-quick);
+  --motion-sheet-enter: var(--duration-slow);
+  --motion-sheet-exit: var(--duration-fast);
+  --motion-toast-enter: var(--motion-rise);
+  --motion-toast-exit: var(--duration-fast);
+  --motion-resize: var(--duration-fast);
+  --motion-swap: var(--duration-quick);
+  --motion-swap-icon: var(--motion-shadow);
+  --motion-slide: var(--duration-fast);
+  --motion-collapse: var(--duration-fast);
+  --motion-list-enter: var(--duration-fast);
+  --motion-list-exit: var(--duration-quick);
+  --motion-list-collapse: calc(200ms * var(--motion-duration-factor));
+  --motion-stagger: var(--duration-stagger);
+  --motion-indicator-in: var(--duration-quick);
+  --motion-indicator-out: calc(100ms * var(--motion-duration-factor));
+  --motion-feedback-delay: 300ms;
+  --motion-feedback-min: 500ms;
+  --motion-ease: var(--ease-smooth-out);
+  --motion-ease-exit: var(--motion-ease);
+  --motion-ease-swap: var(--motion-ease);
+  --motion-ease-pop: var(--ease-bounce);
+  --motion-ease-drawer: var(--motion-ease);
+  --motion-distance-enter: var(--distance-micro);
+  --motion-blur-swap: var(--blur-small);
+}
+
+/* 動きの対象を data-motion="motion-skill" の範囲に限定。ポータル側にも付ける。 */
+@media (prefers-reduced-motion: reduce) {
+  :where([data-motion="motion-skill"], [data-motion="motion-skill"] *),
+  :where([data-motion="motion-skill"], [data-motion="motion-skill"] *)::before,
+  :where([data-motion="motion-skill"], [data-motion="motion-skill"] *)::after,
+  :where([data-motion="motion-skill"], [data-motion="motion-skill"] *)::backdrop {
+    animation-duration: 0.1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 任意配色。既存テーマを使う場合はここから末尾まで省略する。
+   html に data-theme="light" または "dark"。省略時は OS に追従。
+   data-palette は墨 sumi（既定）、桜 sakura、抹茶 matcha、藍 ai、茜 akane、藤 fuji。
+   data-accent で強調色だけを独立指定できる。 */
+:root {
+  --bg: #f6f6f4;
+  --surface: #fff;
+  --surface-muted: #f4f4f4;
+  --surface-hover: #f1f1f1;
+  --surface-pressed: #eae9e9;
+  --text: #0d0d0d;
+  --text-muted: #6c6c6c;
+  --text-faint: #8f8f8f;
+  --border: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.08), 0 24px 56px rgba(0, 0, 0, 0.14);
+  --primary-bg: #0d0d0d;
+  --primary-text: #fff;
+  --primary-hover: #262626;
+  --accent: #0d0d0d;
+  --green: #22c55e;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --blue: #3b82f6;
+}
+[data-theme="dark"] {
+  --bg: #111;
+  --surface: #1c1c1c;
+  --surface-muted: #262626;
+  --surface-hover: #2c2c2c;
+  --surface-pressed: #333;
+  --text: #f5f5f5;
+  --text-muted: #a3a3a3;
+  --text-faint: #737373;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 4px 12px rgba(0, 0, 0, 0.5), 0 24px 56px rgba(0, 0, 0, 0.55);
+  --primary-bg: #f5f5f5;
+  --primary-text: #0d0d0d;
+  --primary-hover: #e5e5e5;
+  --accent: #f5f5f5;
+}
+/* カラーテーマ（和風の名前）。ライト／ダークとは独立に組み合わせられる。
+   地・面・文字はほんのり色づき、主要ボタンやフォーカス等のアクセントが変わる */
+[data-palette="sakura"] {
+  --bg: #fdf6f7;
+  --surface: #fffcfc;
+  --surface-muted: #f8e9ec;
+  --surface-hover: #f4dde2;
+  --surface-pressed: #eed0d8;
+  --text: #2c1a1f;
+  --text-muted: #7d5d65;
+  --text-faint: #a98a91;
+  --border: rgba(140, 50, 75, 0.08);
+  --border-strong: rgba(140, 50, 75, 0.17);
+}
+[data-palette="sakura"]:where(:not([data-accent])),
+[data-accent="sakura"] {
+  --primary-bg: #be4b67;
+  --primary-text: #fff;
+  --primary-hover: #a83e58;
+  --accent: #c94f6d;
+}
+[data-theme="dark"][data-palette="sakura"] {
+  --bg: #1d1216;
+  --surface: #2a1b21;
+  --surface-muted: #38242c;
+  --surface-hover: #422b34;
+  --surface-pressed: #4d333d;
+  --text: #f7ecef;
+  --text-muted: #c4a3ac;
+  --text-faint: #96757f;
+  --border: rgba(255, 190, 205, 0.1);
+  --border-strong: rgba(255, 190, 205, 0.2);
+}
+[data-theme="dark"][data-palette="sakura"]:where(:not([data-accent])),
+[data-theme="dark"][data-accent="sakura"] {
+  --primary-bg: #f0a6b8;
+  --primary-text: #3a1420;
+  --primary-hover: #f6bcc9;
+  --accent: #f0a6b8;
+}
+[data-palette="matcha"] {
+  --bg: #f5f7ef;
+  --surface: #fdfef9;
+  --surface-muted: #eaf0df;
+  --surface-hover: #e0e9d0;
+  --surface-pressed: #d3e0bd;
+  --text: #1f2b19;
+  --text-muted: #5f7052;
+  --text-faint: #8b9a7d;
+  --border: rgba(70, 100, 40, 0.09);
+  --border-strong: rgba(70, 100, 40, 0.18);
+}
+[data-palette="matcha"]:where(:not([data-accent])),
+[data-accent="matcha"] {
+  --primary-bg: #4c742f;
+  --primary-text: #fff;
+  --primary-hover: #406327;
+  --accent: #57853a;
+}
+[data-theme="dark"][data-palette="matcha"] {
+  --bg: #141a10;
+  --surface: #1f2819;
+  --surface-muted: #2a3621;
+  --surface-hover: #334128;
+  --surface-pressed: #3d4c30;
+  --text: #eef4e4;
+  --text-muted: #b3c29d;
+  --text-faint: #83956e;
+  --border: rgba(195, 230, 160, 0.1);
+  --border-strong: rgba(195, 230, 160, 0.2);
+}
+[data-theme="dark"][data-palette="matcha"]:where(:not([data-accent])),
+[data-theme="dark"][data-accent="matcha"] {
+  --primary-bg: #a9cc86;
+  --primary-text: #1e2c11;
+  --primary-hover: #bcd99c;
+  --accent: #a9cc86;
+}
+[data-palette="ai"] {
+  --bg: #f3f6fa;
+  --surface: #fcfdff;
+  --surface-muted: #e6edf5;
+  --surface-hover: #d9e4f0;
+  --surface-pressed: #c8d8ea;
+  --text: #16233a;
+  --text-muted: #55677f;
+  --text-faint: #8598ae;
+  --border: rgba(30, 70, 115, 0.09);
+  --border-strong: rgba(30, 70, 115, 0.18);
+}
+[data-palette="ai"]:where(:not([data-accent])),
+[data-accent="ai"] {
+  --primary-bg: #24507e;
+  --primary-text: #fff;
+  --primary-hover: #1c4269;
+  --accent: #2c5f94;
+}
+[data-theme="dark"][data-palette="ai"] {
+  --bg: #0f1722;
+  --surface: #182433;
+  --surface-muted: #213144;
+  --surface-hover: #293d54;
+  --surface-pressed: #324a64;
+  --text: #e9f1f9;
+  --text-muted: #a5bcd2;
+  --text-faint: #748da6;
+  --border: rgba(165, 205, 245, 0.1);
+  --border-strong: rgba(165, 205, 245, 0.2);
+}
+[data-theme="dark"][data-palette="ai"]:where(:not([data-accent])),
+[data-theme="dark"][data-accent="ai"] {
+  --primary-bg: #93bade;
+  --primary-text: #10253c;
+  --primary-hover: #aacbe8;
+  --accent: #93bade;
+}
+:is([data-palette="akane"], [data-palette="yuyake"]) {
+  --bg: #fdf5f0;
+  --surface: #fffcf9;
+  --surface-muted: #f8e8de;
+  --surface-hover: #f3dacb;
+  --surface-pressed: #ecc9b4;
+  --text: #2e1b13;
+  --text-muted: #7f5c4c;
+  --text-faint: #ab8a77;
+  --border: rgba(150, 65, 35, 0.09);
+  --border-strong: rgba(150, 65, 35, 0.18);
+}
+:is([data-palette="akane"], [data-palette="yuyake"]):where(:not([data-accent])),
+:is([data-accent="akane"], [data-accent="yuyake"]) {
+  --primary-bg: #b33a2b;
+  --primary-text: #fff;
+  --primary-hover: #9a3023;
+  --accent: #c04432;
+}
+[data-theme="dark"]:is([data-palette="akane"], [data-palette="yuyake"]) {
+  --bg: #1e130e;
+  --surface: #2b1d15;
+  --surface-muted: #3a281c;
+  --surface-hover: #463021;
+  --surface-pressed: #533a28;
+  --text: #f9ede5;
+  --text-muted: #cda891;
+  --text-faint: #9d7c64;
+  --border: rgba(255, 195, 160, 0.1);
+  --border-strong: rgba(255, 195, 160, 0.2);
+}
+[data-theme="dark"]:is([data-palette="akane"], [data-palette="yuyake"]):where(:not([data-accent])),
+[data-theme="dark"]:is([data-accent="akane"], [data-accent="yuyake"]) {
+  --primary-bg: #f09a7a;
+  --primary-text: #3c180c;
+  --primary-hover: #f5b094;
+  --accent: #f09a7a;
+}
+[data-palette="fuji"] {
+  --bg: #f7f5fb;
+  --surface: #fdfcff;
+  --surface-muted: #ece7f5;
+  --surface-hover: #e0d7f0;
+  --surface-pressed: #d1c3e8;
+  --text: #251d36;
+  --text-muted: #655a7d;
+  --text-faint: #9488ad;
+  --border: rgba(95, 70, 150, 0.09);
+  --border-strong: rgba(95, 70, 150, 0.18);
+}
+[data-palette="fuji"]:where(:not([data-accent])),
+[data-accent="fuji"] {
+  --primary-bg: #6d4fa1;
+  --primary-text: #fff;
+  --primary-hover: #5d4289;
+  --accent: #7a5ab0;
+}
+[data-theme="dark"][data-palette="fuji"] {
+  --bg: #171221;
+  --surface: #221a33;
+  --surface-muted: #2d2344;
+  --surface-hover: #372b52;
+  --surface-pressed: #423461;
+  --text: #f0ebfa;
+  --text-muted: #bcaed4;
+  --text-faint: #8d7fa9;
+  --border: rgba(210, 190, 250, 0.1);
+  --border-strong: rgba(210, 190, 250, 0.2);
+}
+[data-theme="dark"][data-palette="fuji"]:where(:not([data-accent])),
+[data-theme="dark"][data-accent="fuji"] {
+  --primary-bg: #bfa8e3;
+  --primary-text: #271845;
+  --primary-hover: #d0bdef;
+  --accent: #bfa8e3;
+}
+
+:root {
+  color-scheme: light;
+  --accent-green: var(--green);
+  --accent-red: var(--red);
+  --accent-blue: var(--blue);
+  --accent-amber: var(--amber);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+  }
+  :root:not([data-theme]) {
+    --bg: #111;
+    --surface: #1c1c1c;
+    --surface-muted: #262626;
+    --surface-hover: #2c2c2c;
+    --surface-pressed: #333;
+    --text: #f5f5f5;
+    --text-muted: #a3a3a3;
+    --text-faint: #737373;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --shadow-card:
+      0 1px 3px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
+    --shadow-pop:
+      0 4px 12px rgba(0, 0, 0, 0.5), 0 24px 56px rgba(0, 0, 0, 0.55);
+    --primary-bg: #f5f5f5;
+    --primary-text: #0d0d0d;
+    --primary-hover: #e5e5e5;
+    --accent: #f5f5f5;
+  }
+  :root:not([data-theme])[data-palette="sakura"] {
+    --bg: #1d1216;
+    --surface: #2a1b21;
+    --surface-muted: #38242c;
+    --surface-hover: #422b34;
+    --surface-pressed: #4d333d;
+    --text: #f7ecef;
+    --text-muted: #c4a3ac;
+    --text-faint: #96757f;
+    --border: rgba(255, 190, 205, 0.1);
+    --border-strong: rgba(255, 190, 205, 0.2);
+  }
+  :root:not([data-theme])[data-palette="sakura"]:where(:not([data-accent])),
+  :root:not([data-theme])[data-accent="sakura"] {
+    --primary-bg: #f0a6b8;
+    --primary-text: #3a1420;
+    --primary-hover: #f6bcc9;
+    --accent: #f0a6b8;
+  }
+  :root:not([data-theme])[data-palette="matcha"] {
+    --bg: #141a10;
+    --surface: #1f2819;
+    --surface-muted: #2a3621;
+    --surface-hover: #334128;
+    --surface-pressed: #3d4c30;
+    --text: #eef4e4;
+    --text-muted: #b3c29d;
+    --text-faint: #83956e;
+    --border: rgba(195, 230, 160, 0.1);
+    --border-strong: rgba(195, 230, 160, 0.2);
+  }
+  :root:not([data-theme])[data-palette="matcha"]:where(:not([data-accent])),
+  :root:not([data-theme])[data-accent="matcha"] {
+    --primary-bg: #a9cc86;
+    --primary-text: #1e2c11;
+    --primary-hover: #bcd99c;
+    --accent: #a9cc86;
+  }
+  :root:not([data-theme])[data-palette="ai"] {
+    --bg: #0f1722;
+    --surface: #182433;
+    --surface-muted: #213144;
+    --surface-hover: #293d54;
+    --surface-pressed: #324a64;
+    --text: #e9f1f9;
+    --text-muted: #a5bcd2;
+    --text-faint: #748da6;
+    --border: rgba(165, 205, 245, 0.1);
+    --border-strong: rgba(165, 205, 245, 0.2);
+  }
+  :root:not([data-theme])[data-palette="ai"]:where(:not([data-accent])),
+  :root:not([data-theme])[data-accent="ai"] {
+    --primary-bg: #93bade;
+    --primary-text: #10253c;
+    --primary-hover: #aacbe8;
+    --accent: #93bade;
+  }
+  :root:not([data-theme]):is([data-palette="akane"], [data-palette="yuyake"]) {
+    --bg: #1e130e;
+    --surface: #2b1d15;
+    --surface-muted: #3a281c;
+    --surface-hover: #463021;
+    --surface-pressed: #533a28;
+    --text: #f9ede5;
+    --text-muted: #cda891;
+    --text-faint: #9d7c64;
+    --border: rgba(255, 195, 160, 0.1);
+    --border-strong: rgba(255, 195, 160, 0.2);
+  }
+  :root:not([data-theme]):is([data-palette="akane"], [data-palette="yuyake"]):where(:not([data-accent])),
+  :root:not([data-theme]):is([data-accent="akane"], [data-accent="yuyake"]) {
+    --primary-bg: #f09a7a;
+    --primary-text: #3c180c;
+    --primary-hover: #f5b094;
+    --accent: #f09a7a;
+  }
+  :root:not([data-theme])[data-palette="fuji"] {
+    --bg: #171221;
+    --surface: #221a33;
+    --surface-muted: #2d2344;
+    --surface-hover: #372b52;
+    --surface-pressed: #423461;
+    --text: #f0ebfa;
+    --text-muted: #bcaed4;
+    --text-faint: #8d7fa9;
+    --border: rgba(210, 190, 250, 0.1);
+    --border-strong: rgba(210, 190, 250, 0.2);
+  }
+  :root:not([data-theme])[data-palette="fuji"]:where(:not([data-accent])),
+  :root:not([data-theme])[data-accent="fuji"] {
+    --primary-bg: #bfa8e3;
+    --primary-text: #271845;
+    --primary-hover: #d0bdef;
+    --accent: #bfa8e3;
+  }
+}
+
+/* 墨ではアクセントを変更しても ON 色を抹茶の緑に保つ。 */
+:root, [data-palette="sumi"] {
+  --switch-on: #57853a;
+}
+[data-palette]:not([data-palette="sumi"]) {
+  --switch-on: var(--accent);
+}
