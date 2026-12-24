@@ -22,6 +22,6 @@ ln -sT "$PWD" "$HOME/.agents/skills/motion-skill"
 ## アプリに適用する
 
 1. [SKILL.md](SKILL.md) で用途別の時間・曲線と禁止事項を確認します。
-2. [references/tokens.css](references/tokens.css) の必須部分を共通CSSに一度だけ取り込み、`<html data-motion="motion-skill">` で動きを減らす設定を有効にします。任意の配色も使う場合は、同じ要素に `data-theme="dark" data-palette="ai"` などを追加します。
+2. [references/tokens.css](references/tokens.css) の必須部分を共通CSSに一度だけ取り込み、`<html data-motion="motion-skill">` で動きを減らす設定を有効にします。配色はアプリ側のテーマを使います（このスキルは配色を持ちません）。
 3. [references/patterns.md](references/patterns.md) から対象の操作に必要なスタイルと状態の切り替えを実装します。
 4. [references/checklist.md](references/checklist.md) に沿って、入力方法ごとに通常時と動きを減らした時の挙動を確認します。
