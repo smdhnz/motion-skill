@@ -1,6 +1,6 @@
 # 操作別の実装例
 
-[tokens.css](tokens.css) を先に読み、html に `data-motion="motion-skill"` を付ける。以下は動きに必要な部分。配色を省いた場合は色変数をアプリ側に対応付ける。接頭辞 `msk-` は既存の名前に合わせてよい。時間は倍率1.5での値。各例の状態属性はHTMLでもReactでも同じ。
+[tokens.css](tokens.css) を先に読み、html に `data-motion="motion-skill"` を付ける。以下は動きに必要な部分。色はアプリ側のテーマを使う（このスキルは配色を持たない）。接頭辞 `msk-` は既存の名前に合わせてよい。時間は倍率1.5での値。各例の状態属性はHTMLでもReactでも同じ。
 
 ## ホバーと押下
 
